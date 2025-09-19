@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DzX MD - Premium Web Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Raleway', sans-serif;
+        }
+        
+        body {
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background: #0a0a1a;
+        }
+        
+        /* Video Background dengan efek gelap */
+        #video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            filter: brightness(0.4);
+        }
+        
+        /* Overlay dengan gradient untuk meningkatkan keterbacaan teks */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(15, 12, 41, 0.9) 0%, rgba(48, 43, 99, 0.8) 50%, rgba(36, 36, 62, 0.9) 100%);
+            z-index: -1;
+        }
+        
+        /* Partikel efek latar belakang */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            25% {
+                transform: translateY(-20px) translateX(10px);
+            }
+            50% {
+                transform: translateY(-35px) translateX(-15px);
+            }
+            75% {
+                transform: translateY(-15px) translateX(5px);
+            }
+        }
+        
+        /* Container utama */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            z-index: 1;
+            position: relative;
+        }
+        
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 20px rgba(110, 69, 226, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .logo img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(110, 69, 226, 0.7);
+        }
+        
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #6e45e2, #88d3ce);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Konten utama */
+        .main-content {
+            text-align: center;
+            margin-top: 100px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .main-content h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #fff, #88d3ce);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .main-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Tombol Start */
+        .start-btn {
+            background: linear-gradient(135deg, #6e45e2, #88d3ce);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+        
+        .start-btn:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.1) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% {
+                left: -50%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+        
+        .start-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .start-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Tampilan menu */
+        .menu-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 26, 0.98);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .menu-screen.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+        
+        .close-btn i {
+            font-size: 1.5rem;
+        }
+        
+        .menu-header {
+            text-align: center;
+            margin-bottom: 50px;
+            max-width: 800px;
+        }
+        
+        .menu-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #6e45e2, #88d3ce);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .menu-header p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Daftar website */
+        .website-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1200px;
+            margin-bottom: 50px;
+        }
+        
+        .website-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px;
+            width: 350px;
+            position: relative;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .website-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(135deg, #6e45e2, #88d3ce);
+        }
+        
+        .website-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border-color: rgba(110, 69, 226, 0.3);
+        }
+        
+        .website-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #88d3ce;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .website-card p {
+            font-size: 1rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .website-card a {
+            display: inline-block;
+            color: #6e45e2;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .website-card a:hover {
+            color: #88d3ce;
+            text-decoration: underline;
+        }
+        
+        /* Tombol titik tiga */
+        .dropdown {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        
+        .dropdown-btn {
+            background: rgba(255, 255, 255, 0.1);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .dropdown-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background: rgba(20, 20, 40, 0.9);
+            min-width: 150px;
+            border-radius: 10px;
+            overflow: hidden;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .dropdown-content button {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            color: #fff;
+            padding: 12px 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .dropdown-content button i {
+            font-size: 0.9rem;
+        }
+        
+        .dropdown-content button:hover {
+            background: rgba(110, 69, 226, 0.2);
+        }
+        
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        
+        /* Tombol tambah website */
+        .add-website-btn {
+            background: linear-gradient(135deg, #6e45e2, #88d3ce);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            margin: 20px 0;
+        }
+        
+        .add-website-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Form tambah website */
+        .add-website-form {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            width: 450px;
+            margin: 20px auto;
+            backdrop-filter: blur(10px);
+            display: none;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            animation: slideUp 0.5s ease;
+        }
+        
+        .add-website-form h3 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #88d3ce;
+            font-size: 1.8rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #6e45e2;
+            box-shadow: 0 0 10px rgba(110, 69, 226, 0.5);
+        }
+        
+        .form-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .form-buttons button {
+            flex: 1;
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #6e45e2, #88d3ce);
+            color: white;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .cancel-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .cancel-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Animasi */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Notifikasi */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 10px;
+            background: rgba(25, 25, 45, 0.9);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-left: 4px solid #6e45e2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        /* Responsif */
+        @media (max-width: 768px) {
+            .main-content h2 {
+                font-size: 2.2rem;
+            }
+            
+            .website-list {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .website-card {
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .add-website-form {
+                width: 90%;
+            }
+            
+            .menu-header h2 {
+                font-size: 2rem;
+            }
+            
+            .menu-header p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Video Background -->
+    <video id="video-background" autoplay muted loop>
+        <source src="https://files.catbox.moe/w54vmn.mp4" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+    
+    <!-- Partikel efek -->
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <img src="https://files.catbox.moe/yij6c5.png" alt="DzX MD Logo">
+                <h1>DzX MD</h1>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <h2>Layanan Web Premium DzX MD</h2>
+            <p>Solusi digital inovatif untuk kebutuhan website dan pembayaran Anda</p>
+            <button class="start-btn" id="open-menu">
+                <i class="fas fa-play"></i> START
+            </button>
+        </div>
+        
+        <footer>
+            <p>Web by DzX MD | Data Tersimpan Permanen</p>
+        </footer>
+    </div>
+    
+    <!-- Tampilan Menu -->
+    <div class="menu-screen" id="menu-screen">
+        <div class="close-btn" id="close-menu">
+            <i class="fas fa-times"></i>
+        </div>
+        
+        <div class="menu-header">
+            <h2>Website Premium Buatan DzX MD</h2>
+            <p>Gunakan website dengan baik dan jangan disalahgunakan. Semua website dibuat dengan teknologi terkini untuk memudahkan aktivitas digital Anda.</p>
+        </div>
+        
+        <div class="website-list" id="website-list">
+            <!-- Website akan dimuat secara dinamis dari localStorage -->
+        </div>
+        
+        <!-- Form Tambah Website -->
+        <div class="add-website-form" id="add-website-form">
+            <h3>Tambah Website Baru</h3>
+            <div class="form-group">
+                <label for="website-name">Nama Website</label>
+                <input type="text" id="website-name" placeholder="Masukkan nama website">
+            </div>
+            <div class="form-group">
+                <label for="website-desc">Deskripsi</label>
+                <input type="text" id="website-desc" placeholder="Masukkan deskripsi website">
+            </div>
+            <div class="form-group">
+                <label for="website-url">URL Website</label>
+                <input type="text" id="website-url" placeholder="Masukkan URL website">
+            </div>
+            <div class="form-buttons">
+                <button class="cancel-btn" onclick="hideForm()">Batal</button>
+                <button class="submit-btn" onclick="addWebsite()">Tambah</button>
+            </div>
+        </div>
+        
+        <button class="add-website-btn" id="show-form-btn" onclick="showForm()">
+            <i class="fas fa-plus-circle"></i> Click di sini untuk menambah menu website anda
+        </button>
+    </div>
+
+    <!-- Notifikasi -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i> <span id="notification-text"></span>
+    </div>
+
+    <script>
+        // Data default website
+        const defaultWebsites = [
+            {
+                name: "Web ViewCode Html",
+                description: "ViewCode html untuk kebutuhan development website Anda dengan antarmuka yang intuitif dan mudah digunakan.",
+                url: "https://viewcode-by-dzx.vercel.app/"
+            },
+            {
+                name: "Web Payment",
+                description: "Website all payment untuk berbagai kebutuhan transaksi dengan sistem keamanan terkini.",
+                url: "https://allpay-dzx.vercel.app"
+            }
+        ];
+
+        // Inisialisasi partikel latar belakang
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Ukuran acak
+                const size = Math.random() * 20 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Posisi acak
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                
+                // Opasitas acak
+                particle.style.opacity = Math.random() * 0.5 + 0.1;
+                
+                // Animasi delay acak
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                particle.style.animationDuration = `${Math.random() * 10 + 15}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Inisialisasi data
+        function initializeData() {
+            if (!localStorage.getItem('websites')) {
+                localStorage.setItem('websites', JSON.stringify(defaultWebsites));
+            }
+        }
+
+        // Mendapatkan data website dari localStorage
+        function getWebsites() {
+            return JSON.parse(localStorage.getItem('websites')) || [];
+        }
+
+        // Menyimpan data website ke localStorage
+        function saveWebsites(websites) {
+            localStorage.setItem('websites', JSON.stringify(websites));
+        }
+
+        // Memuat website dari localStorage
+        function loadWebsites() {
+            const websites = getWebsites();
+            const websiteList = document.getElementById('website-list');
+            websiteList.innerHTML = '';
+            
+            websites.forEach((website, index) => {
+                const websiteCard = document.createElement('div');
+                websiteCard.className = 'website-card';
+                websiteCard.innerHTML = `
+                    <div class="dropdown">
+                        <button class="dropdown-btn">⋯</button>
+                        <div class="dropdown-content">
+                            <button onclick="deleteWebsite(${index})"><i class="fas fa-trash"></i> Hapus</button>
+                        </div>
+                    </div>
+                    <h3>${website.name}</h3>
+                    <p>${website.description}</p>
+                    <a href="${website.url}" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> ${website.url}
+                    </a>
+                `;
+                websiteList.appendChild(websiteCard);
+            });
+        }
+
+        // Menampilkan notifikasi
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notification-text');
+            
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Fungsi untuk membuka menu
+        document.getElementById('open-menu').addEventListener('click', function() {
+            document.getElementById('menu-screen').classList.add('active');
+        });
+        
+        // Fungsi untuk menutup menu
+        document.getElementById('close-menu').addEventListener('click', function() {
+            document.getElementById('menu-screen').classList.remove('active');
+        });
+        
+        // Fungsi menampilkan form tambah website
+        function showForm() {
+            document.getElementById('add-website-form').style.display = 'block';
+            document.getElementById('show-form-btn').style.display = 'none';
+        }
+        
+        // Fungsi menyembunyikan form tambah website
+        function hideForm() {
+            document.getElementById('add-website-form').style.display = 'none';
+            document.getElementById('show-form-btn').style.display = 'flex';
+        }
+        
+        // Fungsi menambah website baru
+        function addWebsite() {
+            const name = document.getElementById('website-name').value;
+            const desc = document.getElementById('website-desc').value;
+            const url = document.getElementById('website-url').value;
+            
+            if (name && desc && url) {
+                const websites = getWebsites();
+                websites.push({ name, description: desc, url });
+                saveWebsites(websites);
+                loadWebsites();
+                
+                // Reset form
+                document.getElementById('website-name').value = '';
+                document.getElementById('website-desc').value = '';
+                document.getElementById('website-url').value = '';
+                
+                hideForm();
+                showNotification('Website berhasil ditambahkan!');
+            } else {
+                showNotification('Harap isi semua field!');
+            }
+        }
+        
+        // Fungsi menghapus website
+        function deleteWebsite(index) {
+            const websites = getWebsites();
+            if (index >= 0 && index < websites.length) {
+                websites.splice(index, 1);
+                saveWebsites(websites);
+                loadWebsites();
+                showNotification('Website berhasil dihapus!');
+            }
+        }
+        
+        // Inisialisasi saat halaman dimuat
+        window.addEventListener('load', function() {
+            createParticles();
+            initializeData();
+            loadWebsites();
+        });
+    </script>
+</body>
+</html>
